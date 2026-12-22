@@ -91,11 +91,12 @@ pre {
 /* ------------------------------------------------------------------------------------------------------------------- */
 /* Font awesome icons float right                                                                                      */
 /* ------------------------------------------------------------------------------------------------------------------- */
+/* Cards use the same surface as the tables of Jenkins: the fallbacks support Jenkins versions before 2.593 */
 .card {
-    background-color: var(--background);
-    border-radius: calc(var(--table-border-radius) + 2px);
-    border-width: 5px;
-    border-color: var(--table-background);
+    background-color: var(--elevation-2-background, var(--card-background, var(--background)));
+    border: var(--jenkins-border);
+    border-radius: var(--form-input-border-radius);
+    box-shadow: var(--elevation-2-box-shadow, none);
     color: var(--text-color);
     font-size: inherit;
 }
@@ -103,8 +104,8 @@ pre {
 .card-header {
     font-size: 1.1rem;
     font-weight: 500;
-    background: var(--table-background);
-    border-bottom: var(--table-background);
+    background: transparent;
+    border-bottom: var(--jenkins-border);
 }
 
 .card-header-title {
